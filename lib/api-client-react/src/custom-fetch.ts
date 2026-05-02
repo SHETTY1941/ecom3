@@ -349,20 +349,31 @@ export async function customFetch<T = unknown>(
     headers.set("accept", DEFAULT_JSON_ACCEPT);
   }
 
-  // Attach bearer token when an auth getter is configured and no
-  // Authorization header has been explicitly provided.
-  if (_authTokenGetter && !headers.has("authorization")) {
-    const token = await _authTokenGetter();
+  // Attach bearer token from localStorage (web) or auth getter (native).
+  if (!headers.has("authorization")) {
+    let token: string | null = null;
+    if (typeof localStorage !== "undefined") {
+      token = localStorage.getItem("auth_token");
+    } else if (_authTokenGetter) {
+      token = await _authTokenGetter();
+    }
     if (token) {
       headers.set("authorization", `Bearer ${token}`);
     }
   }
+
+  // Handle 401 by clearing auth state and redirecting to login (web only).
+  // We do this post-fetch below.
 
   const requestInfo = { method, url: resolveUrl(input) };
 
   const response = await fetch(input, { ...init, method, headers });
 
   if (!response.ok) {
+    if (response.status === 401 && typeof localStorage !== "undefined") {
+      localStorage.removeItem("auth_token");
+      localStorage.removeItem("auth_user");
+    }
     const errorData = await parseErrorBody(response, method);
     throw new ApiError(response, errorData, requestInfo);
   }

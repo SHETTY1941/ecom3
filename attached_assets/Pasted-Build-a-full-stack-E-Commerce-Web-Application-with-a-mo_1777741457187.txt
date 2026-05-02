@@ -1,0 +1,116 @@
+Build a full-stack E-Commerce Web Application with a modern, responsive UI and secure backend.
+
+Project Title:
+E-Commerce Web Application
+
+Objective:
+Create a functional online shopping platform where users can browse products, add items to cart, place orders, and admins can manage products and orders.
+
+Tech Stack:
+Frontend:
+- React.js (or Next.js)
+- Tailwind CSS
+- Axios
+- React Router
+
+Backend:
+- Node.js
+- Express.js
+
+Database:
+- MongoDB (preferred) or MySQL/PostgreSQL
+
+Authentication:
+- JWT-based login/register
+- Role-based access (Admin/User)
+
+Core Features:
+
+1. User Authentication:
+- User registration
+- User login/logout
+- Password hashing
+- JWT authentication
+- Protected routes
+- Admin and User roles
+
+2. Product Management:
+- Admin can add, update, delete products
+- Product categories
+- Product images
+- Product price, stock, and descriptions
+- Product search and filtering
+
+3. Shopping Features:
+- Product catalog page
+- Product details page
+- Add to cart
+- Remove from cart
+- Update quantities
+- Cart total calculation
+
+4. Checkout System:
+- Shipping details form
+- Order summary
+- Place order
+- Payment placeholder (COD or mock payment)
+
+5. Order Management:
+- User can view order history
+- Admin can view all orders
+- Admin can update order status
+- Order tracking system
+
+6. Database Design:
+Collections/Tables:
+- Users
+- Products
+- Orders
+- Cart
+
+7. UI Requirements:
+- Responsive design for desktop/mobile
+- Modern navbar
+- Product cards
+- Admin dashboard
+- User dashboard
+- Clean homepage with featured products
+
+8. Additional Features:
+- Loading indicators
+- Error handling
+- Form validation
+- Notifications
+- Search bar
+- Pagination
+
+Folder Structure:
+- frontend/
+- backend/
+- models/
+- routes/
+- controllers/
+- middleware/
+- public/
+
+Expected Deliverables:
+- Fully working full-stack application
+- Clean and modular code
+- Deployment-ready project
+- README with setup instructions
+
+Bonus Features:
+- Wishlist
+- Coupon codes
+- Payment gateway integration
+- Product reviews
+- Dark mode
+
+Goal:
+Develop practical experience in:
+- Full-stack development
+- API creation
+- Authentication
+- Database integration
+- Role-based systems
+- Real-world deployment
